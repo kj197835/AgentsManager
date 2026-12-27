@@ -1,0 +1,40 @@
+| [P01-001](../Producer%20Categories/Hip%20Hop/P01-001.md) | Hip Hop | 3.0 | 랩 중심 비트와 훅의 역할 분담 | 가사를 바꿀 수 없는데 훅이 벌스처럼 들린다 | 라임의 명료도와 훅 첫마디 대비 |
+| [P02-001](../Producer%20Categories/Boom%20Bap/P02-001.md) | Boom Bap | 3.0 | 샘플 저음과 스윙의 분리 | 샘플 타이밍을 살리면 베이스가 뒤처진다 | 스네어의 밀림과 저음 한 타의 윤곽 |
+| [P03-001](../Producer%20Categories/Trap/P03-001.md) | Trap | 3.0 | 808 조율과 킥의 역할 | 이어폰에서 808 선율이 사라진다 | 작은 출력의 음정과 전체 저역 여유 |
+| [P04-001](../Producer%20Categories/Drill/P04-001.md) | Drill | 3.1 | 스네어 이동이 금지된 경우의 긴장 조절 | 스네어가 안무에 고정돼 두 번째 구절이 예상 가능하다 | 안무 동기와 활주 도착점 |
+| [P05-001](../Producer%20Categories/K-Pop/P05-001.md) | K-Pop | 3.0 | 브리지 전환과 보컬 레이어 | 장르 전환 뒤 후렴 첫 단어가 갑자기 튄다 | 첫 단어의 전달과 댄스 브레이크 대비 |
+| [P06-001](../Producer%20Categories/Dance%20Pop/P06-001.md) | Dance Pop | 3.0 | 전체 이조와 국소 선율 교정 선택 | 가수가 후렴을 세 번 부르면 힘들고 벌스는 이미 낮다 | 저음 발음과 제목 훅의 최고점 |
+| [P07-001](../Producer%20Categories/R%26B/P07-001.md) | R&B | 3.0 | 화성의 방향과 애드리브 자리 | 애드리브의 긴 음이 코드 교체 뒤 거슬린다 | 주선율의 표정과 코드 해결감 |
+| [P08-001](../Producer%20Categories/Alternative%20R%26B/P08-001.md) | Alternative R&B | 3.0 | 보컬 거리와 음색의 독립 제어 | 음량을 올리지 않고 속삭임을 앞으로 보내야 한다 | 속삭임 자음과 뒤쪽 공간의 깊이 |
+| [P09-001](../Producer%20Categories/Neo%20Soul/P09-001.md) | Neo Soul | 3.0 | 의도한 뒷박과 실제 지연의 구별 | 뒤로 눕는 느낌은 유지하되 마지막 합주만 갈라진다 | 반복의 느긋한 포켓과 마지막 합주의 일치 |
+| [P10-001](../Producer%20Categories/Disco/P10-001.md) | Disco | 3.0 | 드럼 브레이크와 후반 고조 | 드럼 브레이크 뒤 복귀가 오히려 작다 | 첫 박의 무게와 후반 상승 여력 |
+| [P11-001](../Producer%20Categories/Nu%20Disco/P11-001.md) | Nu Disco | 3.0 | 복고 필터와 현대적 저음의 분리 | 필터를 열 때 저음까지 흔들린다 | 필터 상승감과 저역의 일정함 |
+| [P12-001](../Producer%20Categories/House/P12-001.md) | House | 3.1 | 오디오 루프와 MIDI 드럼 중첩 판별 | 기존 오디오 위에 MIDI 드럼이 더해질 때 박이 흐려진다 | 네 박의 중심과 추가 리듬의 기여 |
+| [P13-001](../Producer%20Categories/Tech%20House/P13-001.md) | Tech House | 3.0 | 두 번째 드롭의 베이스 변주 | 두 번째 드롭이 반복처럼 들리지만 베이스 노트는 고정이다 | 첫 드롭의 그루브와 두 번째 응답의 식별성 |
+| [P14-001](../Producer%20Categories/Deep%20House/P14-001.md) | Deep House | 3.0 | 7화음과 9화음의 저역 배치 | 9도를 더하면 보컬의 안정감이 깨진다 | 둥근 저역과 화음 색의 변화 |
+| [P15-001](../Producer%20Categories/Afro%20House/P15-001.md) | Afro House | 3.0 | 교차 리듬과 장기 전개 | 타악기 세 겹이 합쳐지면 구절 첫 박을 잃는다 | 교차하는 층의 독립성과 구절 첫 박 |
+| [P16-001](../Producer%20Categories/Progressive%20House/P16-001.md) | Progressive House | 3.0 | 모티프와 화성 변화의 분리 | 레이어를 더하는데도 긴 상승이 정체된다 | 모티프의 인식과 마지막 화성 해소 |
+| [P17-001](../Producer%20Categories/Organic%20House/P17-001.md) | Organic House | 3.1 | 라이브 악기와 고정 그리드의 공존 | 생악기 프레이즈 끝이 점점 킥에서 벗어난다 | 마디 끝 동기와 연주자의 숨 |
+| [P18-001](../Producer%20Categories/Bass%20House/P18-001.md) | Bass House | 3.0 | 두 음색 설계와 서브 일관성 | 음색 교대 순간에만 저음이 두 배로 불어난다 | 두 캐릭터의 대비와 서브 연속성 |
+| [P19-001](../Producer%20Categories/Minimal%20Deep%20Tech/P19-001.md) | Minimal Deep Tech | 3.0 | 미세 변화의 청취 판별 | 클릭을 조금 옮겨도 전환을 못 느낀다 | 박의 안정과 들을 수 있는 최소 변화 |
+| [P20-001](../Producer%20Categories/Melodic%20House%20%26%20Techno/P20-001.md) | Melodic House & Techno | 3.0 | 리드 모티프와 저음의 긴장 | 리드 정점보다 베이스 변화가 먼저 결말처럼 들린다 | 리드의 정점과 복귀 시 화성 변화 |
+| [P21-001](../Producer%20Categories/Techno/P21-001.md) | Techno | 3.0 | 킥 레이어의 시간차와 위상 구별 | 한 번은 킥이 크지만 다음 타격은 작아진다 | 여러 타격의 일관성과 모노 펀치 |
+| [P22-001](../Producer%20Categories/Hard%20Techno/P22-001.md) | Hard Techno | 3.1 | 왜곡 후 타격 손실과 출력 과부하 구별 | 스탭이 들어오는 박에서만 킥이 납작하다 | 일정한 킥 윤곽과 스탭의 공격성 |
+| [P23-001](../Producer%20Categories/Hypnotic%20Techno/P23-001.md) | Hypnotic Techno | 3.0 | 고정 영상 없이 순환의 전환 설계 | 15마디마다 모든 층이 한꺼번에 튄다 | 주기 유지와 의도한 몰입 |
+| [P24-001](../Producer%20Categories/Trance/P24-001.md) | Trance | 3.0 | 오프비트 베이스와 화음 해소 | 드롭이 돌아오자 리드의 끝음이 가려진다 | 리드 해소와 킥 사이의 반동 |
+| [P25-001](../Producer%20Categories/Psytrance/P25-001.md) | Psytrance | 3.0 | 첫 저음의 위상과 음정 안정 | 같은 노트인데 킥 뒤 첫 저음만 매번 달라진다 | 첫 음과 뒤 롤의 무게 및 클릭 부재 |
+| [P26-001](../Producer%20Categories/UK%20Garage/P26-001.md) | UK Garage | 3.0 | 투스텝 빈칸의 베이스와 건반 배치 | 반주만으로는 좋은데 보컬이 들어오면 투스텝이 평평해진다 | 비어 있는 킥 자리와 보컬 응답 |
+| [P27-001](../Producer%20Categories/Drum%20%26%20Bass/P27-001.md) | Drum & Bass | 3.0 | 리세 제작과 드롭 후반 변형 | 리세가 낮은 음에서는 크고 높은 음에서만 사라진다 | 스네어 어택과 서브 음별 균형 |
+| [P28-001](../Producer%20Categories/Liquid%20DnB/P28-001.md) | Liquid DnB | 3.0 | 소울 화성과 보컬·건반의 공간 | 보컬 진입 후 패드와 건반이 한 덩어리로 들린다 | 보컬의 숨과 빠른 브레이크의 선명도 |
+| [P29-001](../Producer%20Categories/Jungle/P29-001.md) | Jungle | 3.0 | 서브와 브레이크의 독립적 전개 | 필인 재배열 뒤 서브 음정의 방향이 사라진다 | 절단 리듬의 생동감과 저음 중심 |
+| [P30-001](../Producer%20Categories/Dubstep/P30-001.md) | Dubstep | 3.0 | 저음 문답의 합성 방식 | 속도와 노트가 고정돼 두 워블이 구분되지 않는다 | 문답 구별과 하프타임 무게 |
+| [P31-001](../Producer%20Categories/Breaks/P31-001.md) | Breaks | 3.1 | 긴 브레이크의 워프와 슬라이스 선택 | 첫 마디는 맞는데 여덟째 마디에서만 박이 어긋난다 | 필인 착지와 내부의 자연스러운 흔들림 |
+| [P32-001](../Producer%20Categories/Hardstyle/P32-001.md) | Hardstyle | 3.0 | 멜로디 중심과 킥 중심의 왜곡 단계 | 꼬리 음정은 맞지만 리드가 들어오면 킥이 작아진다 | 어택의 충격과 리드의 가창성 |
+| [P33-001](../Producer%20Categories/Amapiano/P33-001.md) | Amapiano | 3.0 | 로그 드럼이 베이스를 맡는 구간 | 로그 드럼 단독은 좋지만 별도 서브와 음정이 흔들린다 | 로그 음정과 피아노 응답 사이 여백 |
+| [P34-001](../Producer%20Categories/Latin%20Electronic/P34-001.md) | Latin Electronic | 3.1 | 과라차와 뎀보우의 전환 전제 | 과라차로 전환하는데 기존 뎀보우를 유지하면 드롭이 흐리다 | 작곡가가 고른 리듬 정체성과 드롭 착지 |
+| [P35-001](../Producer%20Categories/Brazilian%20Funk/P35-001.md) | Brazilian Funk | 3.1 | 탐보르장 타격 층과 변형 구별 | 808을 빼도 중저역과 구호가 서로 가린다 | 킥·탐·콩가의 문답과 구호 강세 |
+| [P36-001](../Producer%20Categories/Electro%20House/P36-001.md) | Electro House | 3.0 | 리드 합성과 두 번째 드롭 | 유니즌을 넓혀도 두 번째 드롭이 커지지 않는다 | 모노 리드와 구간 간 대비 |
+| [P37-001](../Producer%20Categories/Future%20Bass/P37-001.md) | Future Bass | 3.0 | 코드 보이싱과 신스 팽창의 결합 | 코드가 팽창할 때마다 탑라인이 묻힌다 | 코드의 확장감과 탑라인 인식 |
+| [P38-001](../Producer%20Categories/Ambient/P38-001.md) | Ambient | 3.1 | 무박 작품의 밀도와 감상 시간 | 루프는 다양하지만 오래 들으면 고역이 계속 쌓인다 | 자연스러운 소멸과 장시간의 편안함 |
+| [P39-001](../Producer%20Categories/Downtempo/P39-001.md) | Downtempo | 3.0 | 샘플의 조성과 느린 화성 변화 | 느린 루프의 마지막 화음에서만 저음이 불안하다 | 느슨한 박과 마지막 화음의 연결 |
+| [P40-001](../Producer%20Categories/EDM%20Trap/P40-001.md) | EDM Trap | 3.0 | 드롭 리드와 808의 음색 분담 | 첫 서브는 크지만 두 번째 응답에서 저음이 사라진다 | 첫 낙차와 응답의 음정 선명도 |
