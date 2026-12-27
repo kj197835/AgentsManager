@@ -2,18 +2,23 @@
 
 [운영 지침](../AGENTS.md#감정용-분석과-승인-범위) · [수정 실행 순서](../AGENTS.md#수정-실행-순서)
 
-이 폴더에서 `py -3.13 -X utf8`로 실행한다. compare_audio.py와 revise.py에는 numpy, scipy, ffmpeg가 필요하다. 음원을 외부로 보내지 않는다.
+이 폴더에서 `py -3.13 -X utf8`로 실행한다. liveset.py를 뺀 도구에는 numpy, scipy가 필요하고 음원을 읽는 도구에는 ffmpeg도 필요하다. 음원을 외부로 보내지 않는다.
 
 | 도구 | 하는 일 | 파일 변경 |
 |---|---|---|
 | liveset.py | .als·.adg·.adv의 트랙, 샘플, 프리셋, 팩, 플러그인 목록. `--search 폴더`로 옮겨진 샘플을 찾고 `--hash`로 SHA-256, `--notes`로 MIDI 노트를 표시한다. | 없음 |
 | compare_audio.py | 두 음원의 구간을 정렬해 같은 녹음이 들어 있는지 비교한다. | 없음 |
+| find_sample.py | 믹스 안에서 속도·음높이가 바뀌거나 잘린 샘플의 후보 위치를 찾는다. | 없음 |
+| melody.py | 두 선율(.mid, .als 클립, .json)에서 닮은 구간을 찾는다. 조옮김과 두 배·절반 속도에 영향받지 않는다. | 없음 |
 | revise.py | 승인된 계획대로 샘플을 교체하거나 클립·트랙을 끈 새 .als를 만든다. | 새 파일만 생성 |
 | test_tools.py | 합성 자료로 위 도구를 시험한다. 도구를 고치면 다시 실행한다. | 임시 폴더만 사용 |
+| benchmark.py, benchmark_melody.py | 정답을 아는 문항으로 위 두 탐지 도구를 채점한다. 기준값을 바꾸면 다시 실행한다. | 없음 |
 
 ```
 py -3.13 -X utf8 liveset.py "D:\Ableton\Projects\곡 Project\곡.als" --search D:\Ableton --hash
 py -3.13 -X utf8 compare_audio.py "바운스.wav" "의심 샘플.wav" --a-start 60 --a-dur 30 --b-dur 8
+py -3.13 -X utf8 find_sample.py "바운스.wav" "의심 샘플.wav" --b-dur 8
+py -3.13 -X utf8 melody.py "내 선율.mid" "비교할 선율.mid"
 py -3.13 -X utf8 revise.py 계획.json
 py -3.13 -X utf8 revise.py 계획.json --apply --approval "승인 기록.md"
 ```
@@ -34,4 +39,7 @@ py -3.13 -X utf8 revise.py 계획.json --apply --approval "승인 기록.md"
 - liveset.py는 저장된 세트를 읽는다. 오토메이션과 라우팅까지 계산하지 않으므로 실제 출력 여부는 바운스와 대조한다. ‘이름·크기 일치 후보’는 같은 파일이라는 확인이 아니다.
 - compare_audio.py의 낮은 상관은 미사용의 증거가 아니다. 워프, 음높이 변경, 혼합과 잔향이 값을 낮춘다. 공통 샘플 팩을 쓴 두 곡도 높게 나올 수 있다. 고정된 합격선은 두지 않는다.
 - revise.py로 만든 세트는 Live에서 열어 확인해야 한다. 새 녹음, MIDI, 장치와 믹싱 변경은 지원하지 않는다. 교체한 샘플의 이전 출처 기록과 클립 이름은 세트 안에 그대로 남는다.
-- 선율·가사의 유사성, 외부 지문 검사와 이용 허락 여부는 판단하지 않는다.
+- find_sample.py는 음높이 ±5반음, 속도 0.90~1.12배 안에서 찾는다. 질문 구간은 소리가 뚜렷한 8초 안팎을 고른다. 베이스와 드럼, 잘게 재배열한 소재는 놓치기 쉽다. ‘일치 후보’는 직접 듣고 확인한다.
+- melody.py는 한 줄 선율만 비교한다. 화음은 가장 높은 음이나 낮은 음만 쓴다. 7음보다 짧은 동기는 잡지 못하고, 무관한 선율도 드물게 닮았다고 나온다. 흔한 음계와 장르 관용구는 따로 걸러야 한다.
+- 채점 결과는 [전문성 시험](../Records/시험/2026-12-28-전문성시험.md)에 있다.
+- 화성·가사의 유사성, 외부 지문 검사와 이용 허락 여부는 판단하지 않는다.

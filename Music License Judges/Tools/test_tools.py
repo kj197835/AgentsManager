@@ -3,7 +3,9 @@ import gzip, hashlib, json, subprocess, sys, tempfile, unittest, wave
 from pathlib import Path
 import numpy as np
 from compare_audio import SR, compare
+from find_sample import find
 from liveset import inspect
+from melody import compare as melody, line, read
 
 HERE = Path(__file__).parent
 
@@ -101,6 +103,31 @@ class Tools(unittest.TestCase):
         self.assertLess(r['corr'], -.9)
         self.assertLess(r['control'], .1)
         self.assertLess(abs(compare(a, other)['corr']), .1)
+
+    def test_melody(self):
+        a = [(i * .5, p, .4) for i, p in enumerate((60, 64, 62, 67, 65, 71, 69, 64, 72, 62, 66, 59))]
+        r = melody(a, [(t * 2 + 3, p - 7, d) for t, p, d in a])
+        self.assertEqual((r['verdict'], r['notes'], r['key'], r['speed']), ('닮은 구간 있음', 12, 7, .5))
+        self.assertEqual(melody(a, [(t, 60 + i % 2, d) for i, (t, _, d) in enumerate(a)])['verdict'], '뚜렷한 유사 없음')
+        self.assertEqual(line([(0, 60, 1), (0, 67, 1), (1, 62, 1)]), [(0, 67, 1), (1, 62, 1)])
+        body = bytes([0, 0x90, 60, 90, 96, 60, 0, 0, 64, 90, 48, 0x80, 64, 0, 0, 0xFF, 0x2F, 0])   # 러닝 스테이터스 포함
+        f = self.d / 'm.mid'
+        f.write_bytes(b'MThd' + bytes([0, 0, 0, 6, 0, 0, 0, 1, 0, 96]) + b'MTrk' + len(body).to_bytes(4, 'big') + body)
+        self.assertEqual(read(f), [(0.0, 60, 1.0), (1.0, 64, .5)])
+
+    def test_find_sample(self):
+        rng, t = np.random.default_rng(4), np.arange(SR // 4 * 24) / SR
+        def tune(up):
+            r = np.random.default_rng(9)
+            f = np.repeat(220 * 2 ** ((r.integers(0, 15, 24) + up) / 12), SR // 4)
+            return sum(np.sin(2 * np.pi * np.cumsum(f * k) / SR) / k for k in (1, 2, 3)) * np.exp(-6 * (t % .25)) * .1
+        mix = rng.normal(0, .02, SR * 16)
+        self.assertEqual(find(mix, tune(0))['verdict'], '미검출')
+        mix[SR * 5:SR * 5 + len(t)] += tune(2)
+        r = find(mix, tune(0))
+        self.assertEqual(r['verdict'], '일치 후보')
+        self.assertAlmostEqual(r['time'], 5, delta=.1)
+        self.assertAlmostEqual(r['shift'], 2, delta=.4)
 
 
 if __name__ == '__main__':

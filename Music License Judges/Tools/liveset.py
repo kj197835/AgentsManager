@@ -2,7 +2,7 @@
 
 py -3.13 -X utf8 liveset.py "세트.als" [--search D:\\Ableton] [--hash] [--notes] [--json]
 """
-import argparse, gzip, hashlib, json, os
+import argparse, gzip, hashlib, json, os, re
 from pathlib import Path
 from xml.parsers import expat
 
@@ -94,6 +94,16 @@ def ref_paths(ref):
     return f.value('Path'), f.value('RelativePath')
 
 
+def libraries():
+    """설치된 Live의 기본 라이브러리와 사용자 라이브러리"""
+    root = Path(os.environ.get('PROGRAMDATA', 'C:/ProgramData')) / 'Ableton'
+    found = [p for v in root.glob('Live*') for p in (v / 'Resources/Core Library', v / 'Resources/Builtin') if p.is_dir()]
+    return found + [p for p in [Path.home() / 'Documents/Ableton/User Library'] if p.is_dir()]
+
+
+LIBRARIES = libraries()
+
+
 def locate(ref, base, index):
     path, rel = ref_paths(ref)
     size = int(ref.value('FileRef/OriginalFileSize', '0') or 0)
@@ -101,6 +111,11 @@ def locate(ref, base, index):
         return '저장된 절대 경로', [path]
     if rel and (base / rel).is_file():
         return '프로젝트 상대 경로', [str((base / rel).resolve())]
+    tail = re.split(r'Core Library/|User Library/', path.replace('\\', '/'))[-1]
+    for lib in LIBRARIES:
+        for part in {rel, tail} - {''}:
+            if not Path(part).is_absolute() and '..' not in Path(part).parts and (lib / part).is_file():
+                return '설치된 Live 라이브러리', [str(lib / part)]
     found = index.get(os.path.basename(path or rel).lower(), [])
     if found:
         same = [p for p in found if size and os.path.getsize(p) == size]
