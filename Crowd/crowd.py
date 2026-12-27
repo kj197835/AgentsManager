@@ -1,5 +1,5 @@
 from pathlib import Path
-import random,sys,csv,datetime,calendar,secrets
+import random,sys,csv,datetime,calendar,secrets,hashlib,json
 root=Path(__file__).resolve().parent
 base=root/'Persona Categories'
 genres=[line.split('|') for line in (root/'genres.txt').read_text(encoding='utf-8-sig').splitlines()]
@@ -54,8 +54,11 @@ def index(rows):
   for x in rows:
    d=fields(datafile(x))
    f.write(f'|[{x[0]}]({quote(x[1])}/{x[0]}.md)|'+'|'.join(x[i] for i in [2,3,4,6,8,11])+f"|{d['동기']}|{d['비교환경']}|\n")
+def stamp(rows):
+ return hashlib.sha256(json.dumps(full(rows),ensure_ascii=False).encode()).hexdigest()[:16]
 def draw(rows,target,seed):
- t=next(n for n,k,_ in genres if target.casefold() in [n.casefold(),k,k.replace(' ','')])
+ t=next((n for n,k,_ in genres if target.casefold() in [n.casefold(),k.casefold(),k.casefold().replace(' ','')]),None)
+ if not t:raise ValueError('장르 확인: '+target)
  r=random.Random(seed)
  return r.sample([x for x in rows if x[1]==t],50)+r.sample([x for x in rows if x[1]!=t],50)
 def size():
@@ -64,13 +67,19 @@ def size():
  return total
 if __name__=='__main__':
  cmd=sys.argv[1] if len(sys.argv)>1 else 'check'
+ if cmd not in ('init','index','draw','check'):sys.exit('명령 확인: check, draw 장르 [seed], index')
+ if cmd=='draw' and len(sys.argv)<3:sys.exit('사용법: crowd.py draw "Tech House" [seed]')
  if cmd=='init':sys.exit('Use model.doc for new profiles')
  rows=read()
  if cmd=='index': export(rows);index(rows)
  if cmd=='draw':
   seed=int(sys.argv[3]) if len(sys.argv)>3 else secrets.randbits(48)
+  try:group=draw(rows,{'테크노하우스':'Tech House','테크노 하우스':'Tech House'}.get(sys.argv[2],sys.argv[2]),seed)
+  except ValueError as e:sys.exit(str(e)+'\n등록 장르: '+', '.join(n for n,_,_ in genres))
   print('seed',seed)
-  group=draw(rows,{'테크노하우스':'Tech House','테크노 하우스':'Tech House'}.get(sys.argv[2],sys.argv[2]),seed)
+  print('명단 Crowd 2.0',len(rows),'명 지문',stamp(rows))
+  print('환경별 인원 주/타',' · '.join(f'{e} {sum(x[6]==e for x in group[:50])}/{sum(x[6]==e for x in group[50:])}' for e in model.scenes))
+  print('그룹',' | '.join(keys))
   for i,x in enumerate(group):print('주' if i<50 else '타',' | '.join(x))
  if cmd=='check':
   audit(full(rows))
@@ -81,6 +90,7 @@ if __name__=='__main__':
  print('review due',sum(x[-1]<=str(today) for x in rows))
  for p in (root/'records').rglob('*.md'):
   try: d=datetime.date.fromisoformat(p.name[:10])
-  except ValueError: continue
+  except ValueError:
+   print('날짜 확인',p);continue
   if months(d,12)<=today:print('expired',p)
  size()

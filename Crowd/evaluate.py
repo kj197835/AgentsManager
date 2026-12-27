@@ -53,7 +53,12 @@ def main():
   print('synthetic tests passed');return
  if not args.id:p.error('--id 필요')
  ctx=dict(env=args.env,fatigue=args.fatigue,company=args.company,state=args.state,repeat=args.repeat)
- print(d['ID'],args.env or d['환경'],d['목표'],d['접근요구'])
- print(dict(zip(axes,model.adjust(d,**ctx))))
- if args.ratings:print('가상 적합도 /100',score(d,args.ratings,**ctx)[0])
+ def shown(v,k):return str(v) if v else d[k]+'(시작값)'
+ print(d['ID'],d['장르'],'|',d['목표'],'|',d['접근요구'])
+ print('회차 조건','환경',shown(args.env,'환경'),'· 피로',shown(args.fatigue,'피로'),'· 동행',shown(args.company,'동행'),'· 기분',shown(args.state,'시작기분'),'·','재청취' if args.repeat else '첫 청취')
+ print('기본 가중치',{k:int(d[k]) for k in axes})
+ print('회차 가중치',dict(zip(axes,model.adjust(d,**ctx))))
+ if args.ratings:
+  total=score(d,args.ratings,**ctx)[0];base_total=round(sum((v-1)*int(d[k]) for v,k in zip(args.ratings,axes))/4,2)
+  print('가상 적합도 /100 회차',total,'· 기본 가중치 비교',base_total)
 if __name__=='__main__':main()
