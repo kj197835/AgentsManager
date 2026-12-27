@@ -12,7 +12,7 @@ foreach($root in @($homeDir,'D:\Ableton')){
     }
 }
 foreach($folder in Get-ChildItem -LiteralPath $homeDir -Directory){
-    if($folder.Name -ne '관리'){$items[$folder.FullName]='folder'}
+    if($folder.Name -notin @('관리','NVIDIA Corporation')){$items[$folder.FullName]='folder'}
 }
 $prior=@{}
 if(Test-Path -LiteralPath $base){
